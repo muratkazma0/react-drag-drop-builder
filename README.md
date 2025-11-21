@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## Test Builder – Drag & Drop Case Study
 
-## Getting Started
+Bu proje, PDF ile tanımlanan “Test Builder” ön mülakat case’ini bire bir uygular. Sağda bileşen listesi içeren bir sidebar ve solda sürükle-bırak yapılabilen canvas alanı bulunur. Kullanıcılar sidebar’daki Header, Footer, Card, Text Content ve Slider bileşenlerini canvas’a bırakır; her bırakma işleminde konum grid’e snaplenir, yüzde bazlı metrikler hesaplanır ve benzersiz kimlikle state’e eklenir.
 
-First, run the development server:
+### Canlı Demo
+
+- https://react-drag-drop-builder-murat-kazma.vercel.app/
+
+### Desteklenen Bileşen Davranışları
+
+- **Header**: 100% genişlik, 80px yükseklik, sticky top.
+- **Footer**: 100% genişlik, 60px yükseklik, canvas altına pinlenmiş.
+- **Card**: 300x200px kart, draggable + resizable (aspect ratio korunur).
+- **Text Content**: Esnek genişlik/x yüzdesi, serbest resize, HTML & plain text içerik alanı.
+- **Slider**: 100% genişlik, 400px yükseklik, yatay yerleşim.
+
+### TC-001 – TC-004 Özeti
+
+- Drag start’ta yarı şeffaf görünüm, grabbing cursor ve özel drag image.
+- Canvas dragover highlight, valid alanlarda copy, çakışma veya alan dışı durumlarda not-allowed cursor.
+- Drop sırasında grid snap + relative yüzdeler hesaplanır, çarpışma kontrolü yapılır.
+- Seçim, taşıma, resize, Delete tuşu ile silme ve toolbar’dan z-index yönetimi uygulanır.
+
+### TC-005 – JSON Export
+
+- `Sidebar` üzerindeki “JSON Export” butonu tüm state’i PDF’deki şemayla uyumlu olarak oluşturur.
+- Project, canvas/grid snapshot, element bazlı responsive tanımlar ve içerik metadata’ları export edilir.
+
+## Geliştirme
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
