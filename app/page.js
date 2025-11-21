@@ -1,7 +1,11 @@
+import Sidebar from '@/components/Sidebar';
+import Canvas from '@/components/Canvas';
+
 export default function Home() {
-  return(
-    <main className="min-h-screen">
-      <h1>Setup Complete</h1>
+  return (
+    <main className="flex h-screen w-full overflow-hidden font-sans">
+      <Sidebar />
+      <Canvas />
     </main>
-  )
+  );
 }
